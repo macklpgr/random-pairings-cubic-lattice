@@ -1,0 +1,895 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{101010}
+\definecolor{charcoal}{HTML}{262626}
+\definecolor{slate}{HTML}{474747}
+\hypersetup{pdftitle={Infinite paths in random pairings of the cubic lattice},
+ pdfauthor={James Robert Brisbourne, Mack Grenfell},pdfsubject={Random matchings, loop models, electrical flows},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Infinite paths in random pairings of the cubic lattice}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sS}{\mathsf S}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}
+\begin{document}
+\color{ink}\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{111111}Infinite paths in random pairings\\of the cubic lattice\par}
+\vspace{8pt}
+{\large James Robert Brisbourne and Mack Grenfell\hfill{\normalsize 23 December 2026}\par}
+\endgroup\vspace{10pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+At every site of $\ZZ^3$, independently, join the incident edge-ends in pairs by a uniformly random perfect matching. The edges then split into closed circuits and doubly infinite paths. Whether infinite paths exist is open. We prove that they do when every nearest-neighbour edge is replaced by $K$ parallel copies, for each fixed $K\ge985$. The proof counts circuit-free pairings by a determinant, compares the count with electrical flows, and finds cheap flows in a hierarchy of cubes. The case $K=1$ is not covered. We also show that dimension three, independence and full support are not enough in general. There are laws with all three properties that close every path, on $\ZZ^3$ with doubled edges and on other lattices, and on $\ZZ^3$ itself if the law may depend on the parity of a site. On $\ZZ^3$ with single edges and one common law, a parity argument excludes any phase with only short circuits. For such laws we conjecture that infinite paths exist whenever no two edge-ends are always matched to each other.\par
+\smallskip
+\textbf{Status.} The mathematics and the text were produced by AI systems and checked by AI systems only. No human has verified the proofs. See Section~\ref{sec:status}.\par\endgroup
+
+\section{The model and the question}\label{sec:intro}
+
+Let $\ZZ^3_{(K)}$ be the nearest-neighbour graph of $\ZZ^3$ with every edge replaced by $K$ labelled parallel copies. Each site has $6K$ edge-ends, which we call \emph{ports}. At each site, independently, choose one of the $(6K-1)!!$ perfect matchings of its ports uniformly at random. Follow matched ports from edge to edge. Every edge has two ends, so it lies either on a closed circuit or on a doubly infinite path. A path uses each labelled edge at most once and may visit a site several times.
+
+\begin{quote}
+\emph{Question.} For $K=1$, do infinite paths exist with positive probability?
+\end{quote}
+
+\noindent This is the Lorentz mirror model, introduced on $\ZZ^2$ in~\cite{RC}, taken on $\ZZ^3$ with a mirror at every site, where all $15$ matchings are equally likely and straight passage is one of the possibilities. The question is open and we do not answer it. Our main result concerns many copies.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $K\ge985$, each given edge of $\ZZ^3_{(K)}$ lies on an infinite path with positive probability.
+\end{theorem}
+
+The law is a product measure, so it is ergodic under translations, and infinite paths then exist almost surely. For $K\ge2$ closed circuits exist as well, since two copies of an edge can be matched to each other at both ends. The number $985$ comes from an explicit calculation and has no significance.
+
+Two further groups of results explain what a proof for $K=1$ would have to use. The first is a parity obstruction for general laws on single edges (Theorem~\ref{thm:parity}). The second is a list of independent laws with full support that close every path (Theorems~\ref{thm:two} and~\ref{thm:other}). They lead to Conjecture~\ref{conj:main}, which covers all independent, identically distributed matching laws on $\ZZ^3$ and is stated in Section~\ref{sec:conj}.
+
+\subsection*{What is known}
+
+In two dimensions the model with two turns and no straight passage is critical bond percolation in disguise, and all paths close~\cite{Harris,Grimmett}. When straight passage is allowed this is believed but open. Kozma and Sidoravicius~\cite{KS} proved that at every mirror density on $\ZZ^2$ a path reaches distance $n$ with probability at least $1/(2n+1)$. Their parity argument is the source of Theorem~\ref{thm:parity}. Zerner~\cite{Z} constructs plane graphs whose mirror model has infinite paths.
+
+In dimension $d\ge3$ the folklore conjecture, as recorded by Elboim, Gloria and Hern\'andez~\cite{EGH}, is that some paths are infinite when the mirror density is positive and small. They prove for $d\ge4$ and small density that paths are diffusive up to times polynomial in the inverse density. The uniform law above is the case of density one. For that case in $d=3$ Lefevere~\cite{L} gives a perturbative multiscale argument for normal conductivity, based on a closure assumption on correlations. Lefevere and Tasaki~\cite{LT} prove normal transport in a hierarchical version for $d\ge3$. There are numerical studies of loop models of this kind in two and three dimensions~\cite{NSSO,NCSOS,GSH}, the last two on lattices with directed edges.
+
+Long loops in $d\ge3$ are known for other models. Quitmann and Taggi~\cite{QT1} treat loop soups with integer loop weight $N\ge2$, a random number of links on each edge and large activity, and Taggi~\cite{T} and Quitmann and Taggi~\cite{QT2} treat lattice permutations and double dimers. Benassi and Ueltschi~\cite{BU} study random pairings of link ends at loop weight $2$. In those works reflection positivity or a spin representation is available. Here the loop weight is $1$ and the number of links is fixed. Elboim and Sly~\cite{ES} prove that the interchange process on $\ZZ^d$, $d\ge5$, has infinite cycles at all large times.
+
+A companion manuscript, with the same status as this one, claims infinite paths for uniform matchings on nearest-neighbour $\ZZ^D$ for all $D\ge D_*$, with $D_*$ finite and not computed.
+
+Suppose that each site of $\ZZ^d$, $d\ge2$, is independently a junction that joins all its ports, with any fixed positive probability, and otherwise takes a matching from one common law. Then infinite components exist for every such law~\cite{BG}. That result says nothing at density zero.
+
+We found neither Theorem~\ref{thm:main} nor its method in the literature. The search covered the web and arXiv only. The path count in Lemma~\ref{lem:count} is a version of the BEST theorem~\cite{TS,AB}, and flows on renormalised cubes are a familiar tool, see for example~\cite{ABBP}.
+
+\section{Plan of the proof of Theorem~\ref{thm:main}}\label{sec:plan}
+
+Cut a finite box $\Lambda$ out of $\ZZ^3_{(K)}$ and give each edge that leaves $\Lambda$ its own degree-one end, called a \emph{terminal}. Every edge of $\Lambda$ now lies on a circuit or on a path between two terminals. Call it \emph{active} in the second case. Let $H$ be the graph of active edges. An edge that stays active in arbitrarily large boxes lies on an infinite path. So it is enough to find an active edge near the centre with probability bounded below.
+
+Call a site \emph{bad} if in one of its six directions at least $aK$ of the $K$ copies are inactive, where $a=0.68$. Two facts pull against each other.
+
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item \emph{Given $H$, cheap flows force many arms.} Orient the active paths at random. Given $H$ and the directions, the pairings are uniform among those without circuits, and a determinant counts them. If current can be sent from a set $S$ of sites to the terminals through $H$ at low energy, then after erasing the matchings on $S$ many ports of $S$ are connected to terminals outside $S$ (Section~\ref{sec:count}).
+\item \emph{Given the exterior of $S$, many arms make badness unlikely.} The matchings on $S$ are independent and uniform again, and a direct count bounds the chance that all of $S$ is bad (Section~\ref{sec:local}).
+\end{enumerate}
+
+The two steps condition on different information. Section~\ref{sec:opening} combines them by a union bound over deterministic sets. What remains is geometry. If a large cube is bad in a hierarchical sense, it contains many bad sites from which current flows out cheaply. The energy of transport between neighbouring cubes falls by a constant factor per level because a cube of side $b$ has $b^2$ parallel lines of length $b$. In the plane there are only $b$ of them and the factor is not below one. Sections~\ref{sec:cubes} and~\ref{sec:layer} construct the flows, and Section~\ref{sec:end} adds up the entropy.
+
+\step{Parameters} Throughout Sections~\ref{sec:count} to~\ref{sec:end},
+\begin{equation}\label{par}
+\begin{gathered}
+ a=\tfrac{17}{25},\quad q=1-a=\tfrac{8}{25},\quad b=9,\quad \theta=0.224,\quad B_*=0.847,\\
+ m=13200,\quad h=80,\quad \bar h=2h+1=161,\quad R=2112,\quad \rho=0.9999,\quad \gamma=0.04889 .
+\end{gathered}
+\end{equation}
+The file \texttt{constants.py} that accompanies the paper decides every numerical inequality below in rational arithmetic with outward rounding. Appendix~\ref{app} lists the values.
+
+\step{Flows} All edges have unit resistance. The energy $\norm f^2$ of a flow $f$ is the sum of its squared currents, one term per unoriented labelled edge. For a function $w$ on sites, $\En_H(w)$ is the least energy of a flow in $H$ whose divergence is $w(x)$ at every site $x$ of $\Lambda$, with no condition at the terminals. It is infinite if there is no such flow. We use one convexity remark many times. If unit flows $\varphi_i$ run along paths of lengths $r_i$ and $\sum_i c_i=1$ with $c_i\ge0$, then $\norm{\sum_i c_i\varphi_i}^2\le\sum_i c_i r_i$.
+
+\section{Circuit-free pairings and flows}\label{sec:count}
+
+\subsection*{The count}
+
+Consider a finite directed multigraph whose edges start at a site or at a source terminal and end at a site or at a sink terminal. Terminals have degree one. Each site $x$ has $k_x\ge1$ incoming and $k_x$ outgoing edges. Loops at a site are allowed. Let $\Theta_{xy}$ be the number of edges from $x$ to $y$ and put
+\[
+ L=\operatorname{diag}(k)-\Theta .
+\]
+A \emph{system} is a choice at every site of a bijection from its incoming to its outgoing edges.
+
+\begin{lemma}\label{lem:count}
+The number of systems without a circuit is $\det L\,\prod_x(k_x-1)!$.
+\end{lemma}
+
+\begin{proof}
+Fix an order of the sources. In a system without circuits, trace the paths from the sources in this order. Every edge is used once. At each site list the outgoing edges in the order of use. Conversely, take any list of the outgoing edges at each site, trace from the sources in order, and leave a site at each arrival by the next edge in its list. An exit is available because at most $k_x$ arrivals occur at $x$. Each trace ends at a sink. Systems without circuits correspond bijectively to the lists for which this procedure uses all edges.
+
+We claim that all edges are used exactly when the last edges of the lists contain no cycle. Suppose all edges are used and the last edge at $x$ leads to a site $y$. After arriving there the trace leaves $y$, so the last exit from $y$ is later than the last exit from $x$. This excludes a cycle. Suppose some edges are unused. All source edges are used, and used arrivals and departures balance at each site. Hence the unused edges start at sites, and by counting none of them ends at a sink. At a site with an unused exit the last exit is unused. It leads to a site with an unused arrival, hence with an unused exit. Repeating this gives a cycle of last edges.
+
+Expand $\det L$ linearly in its rows. The row of $x$ is the sum of $e_x-e_y$ over its outgoing edges to sites $y$ and of $e_x$ over its outgoing edges to sinks. So $\det L$ is a sum over choices of one outgoing edge at each site. If the choice has a cycle, the rows on the cycle add to zero. If not, order the sites along the forest and the determinant is triangular with ones on the diagonal. Thus $\det L$ counts the admissible choices of last edges. The other edges of the lists can be ordered in $\prod_x(k_x-1)!$ ways.
+\end{proof}
+
+Return to the box $\Lambda$. Orient each terminal path by an independent fair coin.
+
+\begin{lemma}\label{lem:uniform}
+Given $H$ and the directions of its edges, the pairings of active ports are uniform among the systems on $H$ without circuits.
+\end{lemma}
+
+\begin{proof}
+A matching field with active graph $H$ and the given directions consists of such a system and of an arbitrary matching of the inactive ports at each site. The number of the latter does not depend on the system. The coins contribute the constant factor $2^{-t/2}$, where $t$ is the number of terminals.
+\end{proof}
+
+We drop sites without active ports from all matrices. The count is positive, so $\det L>0$. For a function $u$ on sites, extended by zero to the terminals, balance gives
+\begin{equation}\label{dirichlet}
+ u^TLu=\tfrac12\sum_{xy\in H}(u_x-u_y)^2 .
+\end{equation}
+Let $w$ be a function with $\En_H(w)<\infty$ and put $u=L^{-1}w$. For a flow $f$ with divergence $w$, summation by parts and the Cauchy--Schwarz inequality give $w^Tu\le\norm f\,(2u^TLu)^{1/2}=\norm f\,(2w^Tu)^{1/2}$. Hence
+\begin{equation}\label{thomson}
+ w^TL^{-1}w\le2\En_H(w).
+\end{equation}
+
+\subsection*{Opening a set of sites}
+
+Let $S$ be a set of sites with active ports, and $\bar S$ the other sites with active ports. \emph{Open} $S$ by erasing its matchings, so that every active port at $S$ becomes an end. Give the pairings on $\bar S$ the uniform law on systems without circuits in this split graph, and write $\EE_0$ for its expectation. Let $T_{xy}$ be the number of directed segments that leave $x\in S$ and next meet $S$ at $y$. Single edges and returns to $x$ count. Put $\Xi=\operatorname{diag}(k)_{S}-T$.
+
+\begin{lemma}\label{lem:open}
+We have $\EE_0\det \Xi=\det L/\det L_{\bar S\bar S}$. Under the conditional law of Lemma~\ref{lem:uniform}, $\Xi$ is invertible and
+\begin{equation}\label{Finv}
+ \EE\bigl[\Xi^{-1}\mid H,\text{directions}\bigr]\le(L^{-1})_{SS}\quad\text{entrywise.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a system on $\bar S$ without circuits. Contract the segments to single edges. By Lemma~\ref{lem:count} on the resulting graph with site set $S$, it extends to $\det \Xi \prod_{x\in S}(k_x-1)!$ systems on $H$ without circuits. Sum over the systems on $\bar S$, whose number is $\det L_{\bar S\bar S}\prod_{x\in\bar S}(k_x-1)!$, and compare with Lemma~\ref{lem:count} on $H$. This gives the first identity. It also shows that the conditional law of the system on $\bar S$ has density $\det \Xi/\EE_0\det \Xi$ with respect to the uniform one. In particular $\det \Xi>0$ almost surely under the conditional law.
+
+The first identity holds for every balanced directed graph. We apply it after changing the graph at $S$ only, which leaves the law on $\bar S$ alone. Write $E_{xy}$ for a matrix unit. Adding one source and one sink at $x\in S$ adds $E_{xx}$ to $\Xi$ and to $L$. Subtracting the two identities gives $\EE_0\operatorname{cof}_{xx}\Xi=\operatorname{cof}_{xx}L/\det L_{\bar S\bar S}$. For $x\ne y$ in $S$ compare two changes. In the first add a source and a sink at $x$ and at $y$. In the second add a source at $x$, an edge from $x$ to $y$ and a sink at $y$. Both add $E_{xx}+E_{yy}$, and the second also subtracts $E_{xy}$. The two determinants differ by the cofactor of the entry $(x,y)$, which omits row $x$ and column $y$ and so does not see the added diagonal terms. In all cases
+\[
+ \EE_0\adj \Xi=\frac{(\adj L)_{SS}}{\det L_{\bar S\bar S}} .
+\]
+Next, $\adj \Xi\ge0$ entrywise, also when $\Xi$ is singular. For $\eps>0$ the matrix $(\operatorname{diag}(k)_S+\eps)^{-1}T$ is nonnegative with row sums below one. So $\Xi+\eps$ has a nonnegative inverse by the geometric series, and its determinant does not vanish and is positive for large $\eps$. Let $\eps\to0$. Therefore
+\[
+ \EE[\Xi^{-1}\mid H,\text{directions}]=\frac{\EE_0[\one_{\det \Xi>0}\adj \Xi]}{\EE_0\det \Xi}
+ \le\frac{\EE_0\adj \Xi}{\EE_0\det \Xi}=\frac{(\adj L)_{SS}}{\det L}=(L^{-1})_{SS}.\qedhere
+\]
+\end{proof}
+
+Now open $S$ in the original undirected graph, with all its $6K$ ports per site. Following a port of $S$ away from $S$ leads to a terminal or to another port of $S$. Let $\ell$ be the number of ports of $S$ that lead to a terminal, called the \emph{arms} of $S$.
+
+\begin{lemma}\label{lem:arms}
+Let $w\ge0$ be supported on $S$ with $W=\sum_xw_x>0$ and $\En_H(w)<\infty$. Then $\ell>0$ and
+\begin{equation}\label{arms}
+ \EE[1/\ell\mid H]\le\frac{2\En_H(w)}{W^2}.
+\end{equation}
+This holds for sets $S$ and weights $w$ chosen as functions of $H$, and $S$ may contain sites without active ports.
+\end{lemma}
+
+\begin{proof}
+An arm lies on a terminal path, so it is active. Sites without active ports have no arms, and $w$ vanishes there because the energy is finite. So we may drop them. By balance $\ell/2$ arms are directed into $S$ and $\ell/2$ out of $S$. Let $s_y$ be the number directed into $y\in S$. Then $s_y=k_y-\sum_xT_{xy}$, that is $s^T=\one^T\Xi$. Put $v=\Xi^{-1}w_S$. By Cauchy--Schwarz and by \eqref{dirichlet} on the contracted graph, in which the $s_y$ edges from sources to $y$ each contribute $v_y^2$,
+\begin{equation}\label{WF}
+ W^2=(s^Tv)^2\le\sum_ys_y\sum_ys_yv_y^2\le\frac\ell2\cdot2v^T\Xi v=\ell\,w_S^T\Xi^{-1}w_S .
+\end{equation}
+Divide by $\ell W^2$, take conditional expectations, and use \eqref{Finv}, $w\ge0$ and \eqref{thomson}. The bound does not depend on the directions.
+\end{proof}
+
+\section{Badness is unlikely when there are many arms}\label{sec:local}
+
+In this section $S$ is a \emph{deterministic} set of sites of $\Lambda$, and we condition on all matchings outside $S$. We call this information the \emph{exterior} of $S$. It decides which ports of $S$ are arms and joins the remaining ports of $S$ in pairs, possibly two ports of the same site. A direct edge between two sites of $S$ is also such a pair. The matchings on $S$ remain independent and uniform. Let $\ell_x$ be the number of arms at $x$, and let $p_x$ be the fraction of inactive ports among the $6K$ ports of $x$ in the full configuration. Put
+\[
+ \eta(t)=-\log(1-t),\qquad
+ D(p)=\begin{cases}\frac12\bigl[a\log\frac ap+q\log\frac q{1-p}\bigr],&0<p<a,\\[2pt]0,&p\ge a.\end{cases}
+\]
+The function $D$ is nonincreasing, since $D'(p)=(p-a)/(2p(1-p))$ below $a$. A bad site has $p_x\ge a/6>0$.
+
+\begin{proposition}\label{prop:local}
+For every exterior of $S$ and every $0\le t\le a$,
+\begin{equation}\label{local}
+ \begin{aligned}
+ \EE\Bigl[\one\{x\text{ bad and }p_x\ge t\text{ for all }x\in S\}\,
+ \exp\Bigl\{K\sum_{x\in S}D(p_x)+\tfrac12\eta(t)\sum_{x\in S}\ell_x\Bigr\}&\Bigm|\text{exterior}\Bigr]\\
+ &\le C_K^{|S|},
+ \end{aligned}
+\end{equation}
+where $C_K=1.54\cdot1.26\,\bigl(\sqrt{6K+1}+6\sqrt{5K+1}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+\step{Step 1: patterns}
+Give each exterior pair a status, active or inactive, and give every arm the status active. We call this a \emph{pattern}. The true statuses form a pattern, since both ends of a pair lie on the same strand. The matching at each site joins ports of equal status, and we say that it \emph{respects} the pattern. Badness and the numbers $p_x$ are functions of the pattern. So the left side of \eqref{local} is at most the sum over all patterns of the value of the bracket times the probability that all matchings on $S$ respect the pattern. Patterns that cannot occur only add nonnegative terms.
+
+\step{Step 2: one site}
+Write $d=6K$. If a pattern has $i$ inactive ports at a site, the matching there respects it with probability zero for odd $i$, and for even $i$ with probability
+\begin{equation}\label{split}
+ \frac{(i-1)!!\,(d-i-1)!!}{(d-1)!!}=\binom{d/2}{i/2}\Big/\binom di\le1.54\,p^{i/2}(1-p)^{(d-i)/2},\qquad p=i/d .
+\end{equation}
+For the inequality put $n=d/2$, $r=i/2$. There is equality without the factor $1.54$ if $r\in\{0,n\}$. Otherwise the left side divided by $p^r(1-p)^{n-r}$ is the ratio of the binomial probabilities of $r$ among $n$ and of $2r$ among $2n$, both with parameter $r/n$. Let $f(s)=\log s!-(s+\frac12)\log s+s$. The ratio is $\sqrt2\exp\{\Delta(n)-\Delta(r)-\Delta(n-r)\}$ with $\Delta(s)=f(s)-f(2s)$. With $z=1/(2s+1)$,
+\[
+ f(s)-f(s+1)=\sum_{j\ge1}\frac{z^{2j}}{2j+1}\in\Bigl(0,\frac{z^2}{3(1-z^2)}\Bigr],\qquad \frac{z^2}{3(1-z^2)}=\frac1{12s(s+1)} .
+\]
+So $0<\Delta(n)\le1/12$ and $\Delta(r),\Delta(n-r)>0$. Finally $\sqrt2\,e^{1/12}<1.54$.
+
+\step{Step 3: spending the factors}
+Consider a pattern in which all sites of $S$ are bad with $p_x\ge t$. The right side of \eqref{split} is a product over ports with a factor $\sqrt{p_x}$ for an inactive port and $\sqrt{1-p_x}$ for an active one. If $p_x<a$, choose the first direction, in a fixed order, with $r\ge aK$ inactive ports. Replace $p_x$ by $a$ in the $K$ factors of this direction. This multiplies the product by
+\[
+ \Bigl(\frac a{p_x}\Bigr)^{r/2}\Bigl(\frac q{1-p_x}\Bigr)^{(K-r)/2}\ge e^{KD(p_x)},
+\]
+because the left side increases with $r$ and equals the right side at $r=aK$. If $p_x\ge a$ then $D(p_x)=0$ and we change nothing. Each arm at $x$ now has a factor $\sqrt{1-p_x}$ or $\sqrt{1-a}$, at most $\sqrt{1-t}=e^{-\eta(t)/2}$. Hence the exponential in \eqref{local} is paid for by the change of parameter and by the factors of the arms. What is left is $1.54^{|S|}$ times the product of the factors of the ports in exterior pairs, with parameter $p_x$ or $a$.
+
+\step{Step 4: a parameter that does not depend on the pattern}
+For integers $i,j\ge0$,
+\begin{equation}\label{beta}
+ \max_{0\le u\le\pi/2}\sin^iu\cos^ju\le1.26\sqrt{i+j+1}\;\frac2\pi\int_0^{\pi/2}\sin^iu\cos^ju\,du .
+\end{equation}
+Fix $n=i+j>0$. By the beta integral, the logarithm of the integral divided by the maximum is $\Psi(i)+\Psi(j)$ plus a constant that depends on $n$, where $\Psi(v)=\log\Gamma(\frac{v+1}2)-\frac v2\log v$ and $\Psi(0)=\log\Gamma(\frac12)$. For $v>0$,
+\[
+ \Psi''(v)=\sum_{r\ge0}\frac1{(v+1+2r)^2}-\frac1{2v}\le\int_0^\infty\frac{dx}{(v+2x)^2}-\frac1{2v}=0,
+\]
+because $(v+2x)^{-2}$ is convex and each term of the sum is its value at the midpoint of a unit interval. So $\Psi(i)+\Psi(n-i)$ is concave and symmetric in $i$, and is least at $i=0$. There the maximum is $1$ and the integral is $I_n=\int_0^{\pi/2}\cos^nu\,du$. Since $I_nI_{n+1}=\pi/(2(n+1))$ and $I_{n+1}\le I_n$, we get $\frac2\pi I_n\ge\sqrt{2/\pi}\,(n+1)^{-1/2}$. Finally $\sqrt{\pi/2}<1.26$. The case $n=0$ is trivial.
+
+At each site write $p_x=\sin^2u$ in the factors that still have the parameter $p_x$. There are at most $6K$ of them if no direction was chosen and at most $5K$ otherwise. By \eqref{beta} their product is at most $1.26\sqrt{6K+1}$ or $1.26\sqrt{5K+1}$ times its average over a uniform angle $u_x\in[0,\pi/2]$.
+
+\step{Step 5: summing over patterns}
+Fix the angles $u_x$, and fix at each site either ``no direction'' or one of the six directions. The bound is now a product over exterior pairs of factors whose parameters do not depend on the pattern. Sum over \emph{all} patterns. A pair whose ends have parameters $p$ and $p'$ contributes
+\[
+ \sqrt{pp'}+\sqrt{(1-p)(1-p')}\le1 .
+\]
+This holds also if both ends are at the same site. Average over the angles and sum over the seven choices at each site. This gives $C_K^{|S|}$.
+\end{proof}
+
+\section{Combining the two conditionings}\label{sec:opening}
+
+Let $X$ be a deterministic nonempty set of sites, with numbers $B_x\ge B_*$ for $x\in X$. Let $G$ be the event that every $x\in X$ is bad and
+\begin{equation}\label{cheap}
+ \En_H(w)\le\frac1{qK}\sum_{x\in X}B_xw_x^2\qquad\text{for all }w\ge0\text{ supported on }X .
+\end{equation}
+This event depends on $H$ only.
+
+\begin{proposition}\label{prop:opening}
+With $\lambda_x=B_*/B_x$,
+\begin{equation}\label{opening}
+ \PP(G)\le10^4\cdot2049\,(1+C_K)^{|X|}\exp\Bigl\{-\rho\gamma K\sum_{x\in X}\lambda_x\Bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $t_j=aj/2048$ for $0\le j\le 2048$, and $U(t)=q\eta(t)/(4B_*)$. There are weights $\omega_j\ge0$ with $\sum_j\omega_j=1$ such that
+\begin{equation}\label{weights}
+ \sum_{j:\,t_j\le p}\omega_j\,\bigl[D(p)+U(t_j)\bigr]\ge\gamma\qquad(0<p\le1).
+\end{equation}
+To find them, take numbers $d_0\ge d_1\ge\dots\ge d_{2048}=0$ with $d_j\le D(t_{\min(j+1,2048)})$, and $0=u_0\le u_1\le\dots\le u_{2048}$ with $u_j\le U(t_j)$. Let $V_0=1/d_0$ and
+\[
+ V_j=V_{j-1}\,\frac{d_{j-1}+u_j}{d_j+u_j}\quad(1\le j\le 2048),\qquad \omega_j=\frac{V_j-V_{j-1}}{V_{2048}},\quad V_{-1}=0 .
+\]
+By induction $\sum_{i\le j}(V_i-V_{i-1})(d_j+u_i)=1$ for every $j$. If $j$ is the last index with $t_j\le p$, then $D(p)\ge d_j$ and the left side of \eqref{weights} is at least $1/V_{2048}$. With $D(t_{j+1})$ and $U(t_j)$ rounded down to multiples of $10^{-12}$, the script gives $1/V_{2048}>0.048905>\gamma$.
+
+On $G$ let $S_j=\{x\in X:p_x\ge t_j\}$ and $W_j=\sum_{x\in S_j}\lambda_x$. Put $M=\rho\gamma K\sum_{x\in X}\lambda_x$. Average with the weights $\omega_j$ and use $\rho\lambda_x\le1$ and \eqref{weights}:
+\[
+ \sum_j\omega_j\Bigl[K\sum_{x\in S_j}D(p_x)+\rho KU(t_j)W_j\Bigr]\ge
+ \sum_{x\in X}\rho\lambda_xK\sum_{j:\,t_j\le p_x}\omega_j\bigl[D(p_x)+U(t_j)\bigr]\ge M .
+\]
+So the bracket is at least $M$ for some $j$. Take the first one. Then $j$ and $S_j$ are functions of $H$, and $S_j\neq\varnothing$ since $M>0$. Apply Lemma~\ref{lem:arms} to $S_j$ with $w=\lambda\one_{S_j}$. By \eqref{cheap}, $\En_H(w)\le B_*W_j/(qK)$, so $\EE[1/\ell\mid H]\le2B_*/(qKW_j)$. By Markov's inequality, with conditional probability at least $1-\rho=10^{-4}$ given $H$ the number of arms of $S_j$ satisfies $\ell\ge\rho qKW_j/(2B_*)$. Then $\frac12\eta(t_j)\ell\ge\rho KU(t_j)W_j$, and therefore
+\begin{equation}\label{test}
+ K\sum_{x\in S}D(p_x)+\tfrac12\eta(t_j)\,\ell\ \ge\ M\qquad\text{for }S=S_j .
+\end{equation}
+
+For each \emph{deterministic} $j$ and nonempty $S\subseteq X$ let $A_{j,S}$ be the event that all $x\in S$ are bad with $p_x\ge t_j$ and that \eqref{test} holds. The number $M$ is deterministic. Proposition~\ref{prop:local}, applied given the exterior of this $S$, yields $\PP(A_{j,S})\le C_K^{|S|}e^{-M}$. We have shown $\PP(\bigcup A_{j,S}\mid H)\ge10^{-4}$ on $G$. Hence $10^{-4}\,\PP(G)\le\sum_{j,S}\PP(A_{j,S})\le2049\,(1+C_K)^{|X|}e^{-M}$.
+\end{proof}
+
+No law of a matching on $S$ is used after $H$ has been revealed. The union over $S$ removes the selection first, and the exterior of $S$ is conditioned on afterwards.
+
+\section{A hierarchy of cubes}\label{sec:cubes}
+
+\subsection*{Good cubes}
+
+Let $\Lambda$ be a cube of side $mb^N$, divided into cubes of level $0$ and side $m$, which are grouped $b^3$ at a time into cubes of level $1$, and so on up to $\Lambda$ at level $N$. A cube of level $0$ is \emph{good} if all its $m^3$ sites are good, that is not bad. A cube of level $i\ge1$ is good if at most one of its $b^3$ children is bad.
+
+Next to $\Lambda$, across one fixed face, we place an \emph{artificial} copy of $\Lambda$ in which every site is good and every edge is present. It is joined to $\Lambda$ by the cut edges of that face. At the end we delete it, and the cut edges end at terminals again. This keeps the divergence at every site of $\Lambda$ and can only lower the energy.
+
+\step{The simple grid} In direction $e$ at a good site more than $qK$ of the $K$ copies are active, and cut edges are always active. We work on the simple cubic grid, with one edge of unit resistance per bond, and use only bonds that are cut, are artificial or have a good end. A flow $f$ on these bonds splits evenly over the active copies and gives a flow in $H$ of energy at most $\norm f^2/(qK)$.
+
+For a good cube $Q$ of level $i\ge1$ let $\nu_Q$ be the uniform probability measure on its good children. Let $\mathcal G_i$ be the graph of good cubes of level $i$, joined when they share a face, with the artificial ones included.
+
+\subsection*{Lifting a flow by one level}
+
+\begin{lemma}\label{lem:lift}
+Let $i\ge1$. There is a linear map that takes each flow $f$ on $\mathcal G_i$ to a flow $g$ on $\mathcal G_{i-1}$, supported on good children of the cubes used by $f$, with
+\[
+ \dv g=\sum_Q\dv f(Q)\,\nu_Q\qquad\text{and}\qquad\norm g^2\le\theta\norm f^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\step{No bad children} For a coarse edge $e=(Q,Q')$ let $\Phi^0_e$ be the unit flow from the uniform measure on all children of $Q$ to that of $Q'$ which runs along the $b^2$ lines perpendicular to the common face. On each line the current rises linearly from $0$ to $b^{-2}$ through $Q$ and falls back to $0$ through $Q'$. We bound $\sum_ef_e\Phi^0_e$. Inside $Q$ and along one axis, let $l$ and $r$ be the fluxes of $f$ through the two opposite faces, in a common direction. Between child positions $t$ and $t+1$ each of the $b^2$ lines carries $b^{-2}\bigl[(1-\frac tb)l+\frac tbr\bigr]$. By convexity the energy inside $Q$ along this axis is at most $\frac{b-1}{2b^2}(l^2+r^2)$. Each coarse edge appears in two such terms and also contributes $f_e^2/b^2$ at its interface. The total is at most $\norm f^2/b$.
+
+\step{Avoiding bad children} Each of $Q$ and $Q'$ has at most one bad child, which we call a hole. For a unit transfer $\Phi_e^0$ shift each hole to an adjacent line, as follows. Let the hole be at position $s$ on line $c$, and let $c'$ be an adjacent line. Reroute the at most two edges of line $c$ at the hole through positions $s-1$, $s$, $s+1$ of line $c'$, with connecting steps between the lines at $s-1$ and $s+1$. The mass at the hole moves to position $s$ on $c'$. All currents involved are at most $b^{-2}$.
+
+One hole changes at most six edges, so the change has squared norm at most $6b^{-4}$. If there are two holes on different lines $c_1,c_2$, choose $c_1'\ne c_2'$, both different from $c_1,c_2$. This is possible. If $c_1,c_2$ are adjacent, their other neighbours form disjoint nonempty sets by parity. If not, each has at least two neighbours. The changes are then edge-disjoint. If both holes are on one line, use the same $c'$. For consecutive holes one detour changes at most eight edges. For holes at distance two the two connecting steps between them carry opposite currents, and at most eleven edges change. For larger distances the changes are disjoint. In every case the squared norm is at most $12b^{-4}$.
+
+In each cube with a hole, the mass is now $2/b^3$ at the shifted position and $1/b^3$ at the other good children. To reach $\nu_Q$ a total mass below $b^{-3}$ has to move from the shifted position to other good children. Any two good children are joined by a path of length at most $3b$ that avoids the hole. Indeed, take a shortest path that changes one coordinate after another, of length at most $3(b-1)$. If it turns at the hole, use the opposite corner of the unit square. If it passes straight, go round along three sides of a $1\times2$ rectangle, which adds two steps. By convexity this correction has norm at most $\sqrt{3b}/b^3$.
+
+Altogether we get a unit flow $\Phi_e$ from $\nu_Q$ to $\nu_{Q'}$ on good children, with
+\begin{equation}\label{corr}
+ \norm{\Phi_e-\Phi_e^0}\le\frac{\sqrt{12}}{b^2}+\frac{2\sqrt{3b}}{b^3}.
+\end{equation}
+
+\step{Summing} Put $g=\sum_ef_e\Phi_e$. Its divergence is as claimed. An edge between children can belong to the corrections of at most six coarse edges, those at its parent. By the triangle and Cauchy--Schwarz inequalities,
+\begin{equation}\label{lift}
+ \frac{\norm g}{\norm f}\le\frac1{\sqrt b}+\sqrt6\,\Bigl(\frac{\sqrt{12}}{b^2}+\frac{2\sqrt{3b}}{b^3}\Bigr)<\sqrt\theta .\qedhere
+\end{equation}
+\end{proof}
+
+For a good cube $Q$ let $\mu_Q$ be the measure on good level-$0$ cubes obtained by applying $\nu$ repeatedly. Iterating Lemma~\ref{lem:lift} takes a flow $f$ on $\mathcal G_i$ to a flow on $\mathcal G_0$ with divergence $\sum_Q\dv f(Q)\mu_Q$ and squared norm at most $\theta^i\norm f^2$. The construction without bad children, with $m$ in place of $b$, takes a flow $F$ on $\mathcal G_0$ to sites. Here the uniform measure on the sites of a good level-$0$ cube replaces $\nu$. The squared norm is at most $\norm F^2/m$, and inside a cube the current on an edge is at most $m^{-2}$ times the largest flux of $F$ through a face of that cube.
+
+\subsection*{Two bad children with good neighbours}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=5.6mm,y=5.6mm,line cap=round,line join=round]
+ \fill[black!5] (0,0) rectangle (9,9);
+ \draw[black!28,line width=.3pt,step=1] (0,0) grid (18,9);
+ \draw[line width=.9pt] (0,0) rectangle (9,9);
+ \draw[line width=.9pt] (9,0) rectangle (18,9);
+ % holes and bad children
+ \fill[black!72] (6,2) rectangle (7,3);
+ \fill[black!72] (11,5) rectangle (12,6);
+ \fill[black!72] (13,5) rectangle (14,6);
+ \fill[black!72] (15,1) rectangle (16,2);
+ \fill[black!72] (16,7) rectangle (17,8);
+ % second: at column 5, depth 5; predecessor free (12,5)
+ \node[text=white] at (11.5,5.5) {\small$X_1$};
+ \node[text=white] at (13.5,5.5) {\small$X_2$};
+ \draw[line width=1pt] (10,5) rectangle (11,6); \node at (10.5,5.5) {\small$Y_1$};
+ \draw[line width=1pt] (12,5) rectangle (13,6);
+ \node at (12.5,5.5) {\small$Y_2$};
+ % fan from Y2 through columns 3..7 minus blocked
+ \foreach \y in {3.5,4.5,6.5}{\draw[line width=.7pt] (12.5,\y)--(9,\y);\draw[line width=.7pt,-stealth] (9,\y)--(.6,\y);}
+ \draw[line width=.7pt] (12.5,5)--(12.5,3.5);
+ \draw[line width=.7pt] (12.5,6)--(12.5,6.5);
+ \node[anchor=north] at (4.5,-.25) {good neighbour $V$};
+ \node[anchor=north] at (13.5,-.25) {bad cube $U$};
+ \node[anchor=south] at (9,9.1) {\small depth $0\,|\,1$};
+\end{tikzpicture}
+\caption{A slice through $U$ and $V$ with $b=9$. Dark squares are bad children. Depth grows to the right. Each chosen bad child $X_k$ has its own good neighbour $Y_k$. From $Y_2$ the mass spreads over columns that are free of bad children in front of $X_2$, and moves along them into $V$.}
+\label{fig:two}
+\end{figure}
+
+\begin{lemma}\label{lem:two}
+Let $U$ be a bad cube of level $i\ge1$ and $V$ a good cube of the same level that shares a face with $U$. There are distinct bad children $X_1,X_2$ of $U$ and distinct good children $Y_1,Y_2$ of $U$ or $V$, with $X_k$ adjacent to $Y_k$, such that for each $k$ a unit flow on good children of $U$ and $V$ from $Y_k$ to $\nu_V$ has energy at most $9$.
+\end{lemma}
+
+\begin{proof}
+Describe a child by its depth, $1,\dots,b$ in $U$ and $1-b,\dots,0$ in $V$, counted from the common face, and by its column, a point of $\{1,\dots,b\}^2$. See Figure~\ref{fig:two}. The \emph{predecessor} of a child has the same column and depth one less. Let $P_1=(c_1,x_1)$ and $P_2=(c_2,x_2)$ be the first two bad children of $U$ in order of depth. If $x_1=x_2=1$, at most one of them has a bad predecessor, because $V$ has at most one hole. Then let $P_1$ be one with a good predecessor.
+
+\step{Choice of $X_1,Y_1$} Put $X_1=P_1$. If its predecessor is good, let $Y_1$ be this predecessor. If it is bad, it is the hole of $V$, so $x_1=1<x_2$. Then $P_1$ is the only bad child at depth $1$. Let $Y_1$ be a neighbour of $P_1$ at depth $1$. It is good, and so is its predecessor.
+
+\step{Choice of $X_2,Y_2$} If the predecessor of $P_2$ is good and different from $Y_1$, let $X_2=P_2$ and let $Y_2$ be this predecessor. In the other case we look for a column $c$ adjacent to $c_2$ such that $(c,x_2-1)$ is good and different from $Y_1$, and also $c\ne c_1$ if $x_1=x_2$. Given $c$, there are two possibilities. If $(c,x_2)$ is bad, put $X_2=(c,x_2)$ and $Y_2=(c,x_2-1)$. If it is good, put $X_2=P_2$ and $Y_2=(c,x_2)$.
+
+The column $c$ exists. If $x_1=x_2>1$, all children of $U$ at smaller depth are good, so both predecessors are good and distinct and the second case does not arise. If $x_1=x_2=1$, the predecessor of $P_2$ is the hole of $V$ and $Y_1=(c_1,0)$. Any neighbour $c\ne c_1$ of $c_2$ will do, and one exists since each column has at least two neighbours. If $x_1<x_2$, at depth $x_2-1\ge1$ only $P_1$ can be bad and only one child can be $Y_1$. Since $c_2$ is one of the at most two excluded columns, at most one neighbour of $c_2$ is excluded.
+
+The four children are distinct. For $x_1<x_2$ the child $Y_1$ has depth at most $x_1$, and $X_2$ has depth $x_2$. For $x_1=x_2$ the excluded column ensures $X_2\ne X_1$. The cases for $Y_2$ are immediate from the choice.
+
+\step{The flow} Fix $k$ and let $x$ be the depth of $X_k$. If $Y_k$ has depth $x$, its predecessor is good. Take one step to it, at energy $1$. In all cases we are now at a good child $Z$ at depth $x-1$. Consider the slab of all children of $U$ and $V$ of depth at most $x-1$. It contains at most two holes, at most one of them in $V$, and at most one at depth $x-1$. Choose a $4\times4$ square of columns containing that of $Z$. At least $14$ of the $16$ columns have no hole in the slab. Call them free.
+
+\emph{(i)} Send the unit mass from $Z$ within depth $x-1$ equally to all free columns. The distances from $Z$ to the $16$ columns of the square add up to at most $48$. If both coordinates differ, there are two shortest paths without common inner points, and one of them avoids the hole. Otherwise a detour of two extra steps may be needed. This happens for at most two of the columns, those behind the hole on its line. By convexity the energy is at most $52/14$.
+
+\emph{(ii)} Move the mass along the free columns to $V$ and spread it evenly over the depths of $V$. For a unit mass on one column this costs at most $(b-1)+\sum_{r=1}^{b-1}(r/b)^2<4b/3$. With at least $14$ equal columns the total is at most $4b/(3\cdot14)$.
+
+\emph{(iii)} Within $V$, ignore the hole for the moment and average the two column coordinates in turn. To make the mass $M$ on a line of $b$ points uniform costs at most $M^2\sum_{r=1}^{b-1}(r/b)^2\le M^2b/3$, by convexity, the worst case being all mass at one end. In the first sweep a line has mass at most $4/(14b)\le1/14$, and in the second $1/b^2$. The masses of all lines add up to one in each sweep. The two sweeps use different axes. Their energy is at most $b/42+1/(3b)$.
+
+\emph{(iv)} No mass was placed on the hole of $V$ in step (ii). Move the hole to an adjacent column at the same depth, and replace each edge of (iii) at the hole by a path from the new position to its other end. The path has length $0$, $2$ or $4$ and stays at this depth. One replacement changes the flow by at most $\sqrt5$ times the current. At most two edges on each axis are affected, with currents at most $4/(14b)$ and $1/b^2$. The total change has norm at most $2\sqrt5\,\bigl(\frac4{14b}+\frac1{b^2}\bigr)$.
+
+\emph{(v)} As in Lemma~\ref{lem:lift}, a last correction of norm at most $\sqrt{3b}/b^3$ leads to $\nu_V$.
+
+The first step to $Z$ uses an edge outside the slab. The flow (ii) runs along the depth axis, and (i), (iii), (iv) are perpendicular to it. The correction (v) may use both kinds of edges, so we add its norm by the triangle inequality. With $\beta=\sqrt{\frac{52}{14}}+\sqrt{\frac b{42}+\frac1{3b}}+2\sqrt5\bigl(\frac4{14b}+\frac1{b^2}\bigr)$ the energy is at most
+\begin{equation}\label{nine}
+ 1+\Bigl(\sqrt{\tfrac{4b}{42}+\beta^2}+\tfrac{\sqrt{3b}}{b^3}\Bigr)^2<8.7915<9 .\qedhere
+\end{equation}
+\end{proof}
+
+\subsection*{From a bad cube to many bad cubes of level $0$}
+
+\begin{proposition}\label{prop:gather}
+Let $U$ be a bad cube of level $j\ge30$ in $\Lambda$ all of whose ancestors are good, and let $n=2^j$. There are pairs $(U_i,V_i)$, $1\le i\le n$, of adjacent level-$0$ cubes, all $2n$ cubes distinct, with $U_i\subset U$ bad and $V_i$ good, such that for all $A_i\ge0$ there is a flow $F$ on $\mathcal G_0$ with divergence $\sum_iA_i\one_{V_i}$ on $\Lambda$ and
+\begin{equation}\label{gather}
+ \norm F\le13\Bigl(\sum_iA_i^2\Bigr)^{1/2}.
+\end{equation}
+For given $U$, the number of possible sets $\{U_1,\dots,U_n\}$, counted with the tree of cubes that leads to them, is at most $(b^6/2)^{n-1}$.
+\end{proposition}
+
+\begin{proof}
+If $U=\Lambda$ let $V$ be the artificial cube. Otherwise $U$ is the only bad child of its parent, and we let $V$ be a sibling that shares a face with $U$. In both cases $V$ is good. Apply Lemma~\ref{lem:two} to $(U,V)$, then to $(X_1,Y_1)$ and $(X_2,Y_2)$, and so on down to level $0$. The two pairs below $(U,V)$ consist of four distinct children of $U$ and $V$, so all pairs at one level are disjoint. At each of the $n-1$ branchings two of the $b^3$ children of a bad cube are chosen, in at most $b^6/2$ ways.
+
+Place mass $A_i$ at $V_i$. At height $r=1,\dots,j$ there are $n/2^r$ parent pairs. For each, the masses of its two child pairs sit on $\mu_{Y_1}$ and $\mu_{Y_2}$, and Lemma~\ref{lem:two} moves them to $\nu_V$. The flow on children has norm at most $3$ times the total mass of the pair. The square of that mass is at most $2^r$ times the sum of the $A_i^2$ below it, and different pairs use disjoint edges. Lifting from level $r-1$ to level $0$, the flows at height $r$ have total norm at most $3\,(2^r\theta^{r-1})^{1/2}\norm A$, where $\norm A^2=\sum A_i^2$. The sum over $r$ is at most $\sqrt{18}\,\norm A/(1-\sqrt{2\theta})$.
+
+All mass is now on $\mu_V$. If $V$ is artificial we are done. Otherwise the mass $\sum A_i\le2^{j/2}\norm A$ moves from $V$ to $\nu$ of its good parent along paths of at most $3b$ good siblings, then in the same way up through all ancestors, and finally across the top face into the artificial cube. By Lemma~\ref{lem:lift} these steps have norm at most
+\[
+ 2^{j/2}\norm A\Bigl(\sum_{i\ge j}\sqrt{3b}\,\theta^{i/2}+\theta^{N/2}\Bigr)\le\frac{(\sqrt{3b}+1)(2\theta)^{j/2}}{1-\sqrt\theta}\,\norm A .
+\]
+For $j\ge30$ the two bounds add up to less than $13\norm A$.
+\end{proof}
+
+\section{Choosing bad sites and routing them}\label{sec:layer}
+
+Fix a pair $(U_i,V_i)$ from Proposition~\ref{prop:gather} and drop the index. Count depth from the common face, $1,\dots,m$ in $U$ and $1-m,\dots,0$ in $V$, and let $y,z\in\{1,\dots,m\}$ be the other two coordinates. Let $x_0$ be the least depth at which $U$ has a bad site. All sites of $U\cup V$ of depth less than $x_0$ are good. We call them the \emph{slab}.
+
+\subsection*{The rule}
+
+The \emph{targets} are $m/6$, $m/2$ and $5m/6$. Given a nonempty set $O\subseteq\{1,\dots,m\}$ of occupied positions, there are two cases.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item Some target has distance more than $h$ from $O$. Take the first such target and a point of $O$ nearest to it. The next $h$ positions towards the target are not in $O$. We say that the point has a \emph{free direction}.
+\item Each target has a point of $O$ within distance $h$. Take one for each, three points in all.
+\end{itemize}
+Apply the rule to the set of $y$ for which the row $\{(x_0,y,z):1\le z\le m\}$ contains a bad site. In each row obtained, apply it to the set of $z$ for which $(x_0,y,z)$ is bad. Then select sites as in Figure~\ref{fig:types}.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item[I.] One row and one site in it. Select this site. It has two free directions.
+\item[II.] One row with three sites, or three rows with one site each. Select the three sites. Each has one free direction, along $y$ in the first case and along $z$ in the second.
+\item[III.] Three rows, at least one of them with three sites. Select the three sites of the first such row. There is no free direction.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.29mm,y=.29mm,line cap=round]
+ \def\fr{\draw[line width=.8pt] (0,0) rectangle (132,132);
+  \foreach \t in {22,66,110}{\draw[black!35,line width=.4pt,dash pattern=on 2pt off 2pt] (\t,0)--(\t,132);\draw[black!35,line width=.4pt,dash pattern=on 2pt off 2pt] (0,\t)--(132,\t);}}
+ \begin{scope}
+  \fr
+  \foreach \p in {(38,94),(31,103),(44,118),(18,97)} \fill[black!45] \p circle (2.1);
+  \fill (26,82) circle (3.2);
+  \draw[-stealth,line width=1pt] (26,77)--(26,60);
+  \draw[-stealth,line width=1pt] (31,82)--(48,82);
+  \node at (66,-13) {I};
+ \end{scope}
+ \begin{scope}[xshift=46mm]
+  \fr
+  \foreach \p in {(80,100),(52,112),(12,92),(98,90),(121,97)} \fill[black!45] \p circle (2.1);
+  \foreach \x in {24,64,113}{\fill (\x,84) circle (3.2);\draw[-stealth,line width=1pt] (\x,79)--(\x,62);}
+  \node at (66,-13) {II};
+ \end{scope}
+ \begin{scope}[xshift=92mm]
+  \fr
+  \foreach \p in {(40,108),(90,112),(75,25),(103,20),(50,20),(84,68),(39,88),(121,44)} \fill[black!45] \p circle (2.1);
+  \foreach \x in {20,69,108}{\fill (\x,64) circle (3.2);}
+  \node at (66,-13) {III};
+ \end{scope}
+\end{tikzpicture}
+\caption{The first layer with bad sites, seen from $V$. Dots are bad sites, large dots the selected ones, and dashed lines mark the targets in both coordinates. Arrows show free directions. The figure is not to scale. In the proof $m=13200$ and $h=80$.}
+\label{fig:types}
+\end{figure}
+
+In types II and III the three sites lie within $h$ of the three different targets in one coordinate. We call it the \emph{separating} coordinate. Every coordinate without a free direction lies within $h$ of some target. We record three numerical facts.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item In a free direction there is room for at least $m/6=2200\ge R+2$ steps.
+\item In a coordinate without a free direction there is room for at least $m/6-h-1=2119\ge R+2$ steps both ways, and towards smaller depth for at least $m\geq R+3$ steps.
+\item In the separating coordinate the selected sites are at least $m/3-2h=4240>2(R+2)$ apart.
+\end{itemize}
+
+The number of possible selections in a given cube $U$ is at most
+\begin{equation}\label{types}
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+\text{type }\tau & \text{sites }k_\tau & \text{selections, at most }H_\tau & \text{coefficient }B_\tau\\
+\midrule
+\text{I} & 1 & m^3 & 0.847\\
+\text{II} & 3 & 12m(m\bar h)^3 & 1.352\\
+\text{III} & 3 & 18m\bar h^4 & 1.685\\
+\bottomrule
+\end{array}
+\end{equation}
+For type I count all sites of $U$. For the others there are six faces of $U$ and $m$ depths. Type II has $m\cdot\bar h^3$ choices for one row and three sites near the targets, and $(m\bar h)^3$ for three rows near the targets and one arbitrary site in each. Together this is at most $2(m\bar h)^3$. Type III has $3\bar h$ choices for a row near a target and $\bar h^3$ for its three sites. The coefficients $B_\tau$ are explained by the next proposition.
+
+\begin{proposition}\label{prop:route}
+Let $X$ be the set of all sites selected in $U_1,\dots,U_n$, and let $B_x=B_\tau$ for a site selected with type $\tau$. Then \eqref{cheap} holds.
+\end{proposition}
+
+The rest of this section proves the proposition. Let $a_x\ge0$ be given for $x\in X$, and put $A_i=\sum_{x\in X\cap U_i}a_x$. We build a flow $P+\Omega+J$ on the simple grid. The \emph{local} part $P$ spreads the mass near each selected site. The \emph{distribution} $\Omega$ makes it uniform on $V_i$. The part $J$ is the lift to sites of the flow $F$ of Proposition~\ref{prop:gather} for the masses $A_i$, and carries everything into the artificial cube.
+
+\subsection*{A spreading flow}
+
+In the octant $\{0,1,2,\dots\}^3$ start at the origin. From $u=(u_1,u_2,u_3)$ with $u_1+u_2+u_3=l$ increase $u_r$ by one with probability $(u_r+1)/(l+3)$. After $l$ steps the position is uniform on the $M_l=\binom{l+2}2$ points of layer $l$. Indeed, by induction the probability of a point of layer $l\ge1$ is $\sum_ru_r/((l+2)M_{l-1})=l/((l+2)M_{l-1})=1/M_l$. The expected numbers of steps along the edges form a unit flow from the origin to layer $R$. The energy between layers $l$ and $l+1$ is
+\[
+ \frac3{M_l^2(l+3)^2}\sum_{s=0}^l(l-s+1)(s+1)^2=\frac3{M_l^2(l+3)^2}\cdot\frac{(l+1)(l+2)^2(l+3)}{12}=\frac1{(l+1)(l+3)},
+\]
+and the sum over $l\ge0$ is $3/4$.
+
+Reflect the flow in $u_2$ and average the two versions. They share only edges in the plane $u_2=0$. On these their inner product is at most
+\begin{equation}\label{overlap}
+ \sum_{l\ge0}\frac2{M_l^2(l+3)^2}\sum_{s=0}^l(s+1)^2=\sum_{l\ge0}\frac{4(2l+3)}{3(l+1)(l+2)(l+3)^2}<0.39 .
+\end{equation}
+So the \emph{reflected flow} has energy at most $\frac12(0.75+0.39)=0.57$.
+
+\subsection*{The local parts}
+
+Each octant below has decreasing depth as its first axis. Every edge we use has a good end. We give the flow for unit mass.
+
+\step{Type I} Use the octant with the two free directions of the site. A walk of $R$ steps takes no depth step among its first $h$ steps with probability $(h+1)/M_h=2/(h+2)$. Condition on the complementary event, of probability $s_0=h/(h+2)=40/41$. Until its first depth step, the walk stays at depth $x_0$ and moves at most $h-1$ steps. If it has changed its row, it is in a row without bad sites. If not, it is at one of the next $h$ positions in the original row, and these are good. After the first depth step it is in the slab. The conditional flow is at most $1/s_0$ times the original on every edge, so its energy is at most
+\[
+ E_{\rm I}=\frac3{4s_0^2}.
+\]
+
+\step{Type II} Send mass $\frac23$ one step to smaller depth. Send mass $\frac13$ one step in the free direction, to a good site, and then one step to smaller depth. The energy is $\frac49+\frac19+\frac19=\frac23$. From the two points reached, which are in the slab, run the reflected flow, with reflection in the coordinate without a free direction and the other coordinate in the free direction. By convexity this costs at most $0.57$. It stays in the slab and shares no edge with the first steps. So $E_{\rm II}=\frac23+0.57$.
+
+\step{Type III} Take one step to smaller depth and run the reflected flow with any reflection. So $E_{\rm III}=1+0.57$.
+
+\smallskip
+By the three numerical facts all these flows stay in $U_i\cup V_i$, and the flows of different selected sites use disjoint edges. The total absolute current of each is at most $R+2$, the greatest number of steps. All mass ends in the slab. Project its final position to the coordinates $(y,z)$. For a walk with a given start and octant, $(y,z)$ determines the depth on the last layer. So every point $(y,z)$ receives mass at most
+\[
+ \kappa=\frac2{s_0R^2},
+\]
+since $M_R\ge R^2/2$ and averaging preserves such a bound.
+
+\subsection*{The distribution over $V_i$}
+
+This has three sweeps along the three axes.
+
+\emph{First sweep.} On every column of fixed $(y,z)$ move the mass to $V_i$ and make it uniform over the depths of $V_i$. The column is in the slab. For a column of mass $M$ this costs at most $\frac43mM^2$, as in step (ii) of Lemma~\ref{lem:two}. For unit input the column masses are at most $\kappa$ and add up to $1$. The energy is at most $\frac43m\kappa$.
+
+\emph{Second sweep.} Average over the coordinate that is not separating, or over any one of the two for type I. Each line has mass at most $\kappa$, so the energy is at most $\frac13m\kappa$ for unit input. In both sweeps the parts of different selected sites have different separating coordinates, so they use disjoint edges.
+
+\emph{Third sweep.} Average over the remaining coordinate. Each line now has mass $A_i/m^2$ in total. The energy is at most $\frac13m\cdot m^2(A_i/m^2)^2=A_i^2/(3m)$.
+
+By Cauchy--Schwarz $A_i^2\le3\sum_{x\in X\cap U_i}a_x^2$. Hence, with room to spare,
+\begin{equation}\label{dist}
+ \norm\Omega^2\le e_0\sum_{x\in X}a_x^2,\qquad e_0=\tfrac52m\kappa+\tfrac4m .
+\end{equation}
+On each edge of $U_i\cup V_i$ the current of $\Omega$ is at most $\kappa A_i$, because $m^{-2}<\kappa$.
+
+\subsection*{Adding the parts}
+
+Together $P$ and $\Omega$ move the masses $a_x$ to the uniform measures on $V_1,\dots,V_n$ with weights $A_i$. The flow $J$ takes these to the artificial cube. By the remarks after Lemma~\ref{lem:lift} and by \eqref{gather},
+\[
+ \norm J^2\le\frac{\norm F^2}m\le\frac{169}m\sum_iA_i^2 .
+\]
+Hence $\norm{\Omega+J}^2\le2e_0\sum_xa_x^2+\frac{338}m\sum_iA_i^2$. We do not bound the inner products with $P$ by Cauchy--Schwarz, but by the total absolute current of $P$, which is at most $(R+2)A_i$ in the $i$-th pair. For $\Omega$ this gives $2|\langle P,\Omega\rangle|\le2(R+2)\kappa\sum_iA_i^2$.
+
+The flow $J$ uses only good level-$0$ cubes. So it meets the $i$-th local part only inside $V_i$. There its currents are at most $f_i/m^2$, where $f_i$ is the largest flux of $F$ through a face of $V_i$. Each coarse edge has two ends, so $\sum_if_i^2\le2\norm F^2$, and $\sum_iA_if_i\le\sqrt2\cdot13\sum_iA_i^2<1.42\cdot13\sum_iA_i^2$. This gives $2|\langle P,J\rangle|\le2(R+2)\,m^{-2}\cdot1.42\cdot13\sum_iA_i^2$.
+
+Finally $A_i^2\le k_\tau\sum_{x\in X\cap U_i}a_x^2$ if $U_i$ has type $\tau$. So $\norm{P+\Omega+J}^2$ is at most the sum of $c_\tau a_x^2$ over the selected sites, with
+\begin{equation}\label{coef}
+ c_\tau=E_\tau+2e_0+\frac{338k_\tau}m+2(R+2)k_\tau\Bigl(\kappa+\frac{1.42\cdot13}{m^2}\Bigr).
+\end{equation}
+The values are below $0.84691$, $1.35160$ and $1.68494$, hence below $B_\tau$. Pass to active copies at the cost of the factor $1/(qK)$ and delete the artificial cube. This proves Proposition~\ref{prop:route}.
+
+\section{End of the proof of Theorem~\ref{thm:main}}\label{sec:end}
+
+\begin{lemma}\label{lem:root}
+Let $K\ge985$, and let $U$ be a given cube of level $j\ge30$ in $\Lambda$. The probability that $U$ is bad and all its ancestors are good is at most $10^4\cdot2049\cdot0.92^{2^j}$.
+\end{lemma}
+
+\begin{proof}
+On this event Propositions~\ref{prop:gather} and~\ref{prop:route} give a set $X$ for which the event $G$ of Section~\ref{sec:opening} occurs. The set is one of a deterministic list. There are at most $(b^6/2)^{n-1}$ choices of the bad level-$0$ cubes, with $n=2^j$, and at most $H_\tau$ selections of type $\tau$ in each. The type fixes $B_x$ and $\lambda_x=B_*/B_\tau$. Apply Proposition~\ref{prop:opening} to each set in the list and sum. The bound is a product over the $n$ cubes, and we get at most $10^4\cdot2049\,Z(K)^n$ with
+\begin{equation}\label{Z}
+ Z(K)=\sum_{\tau}\frac{b^6H_\tau}2\Bigl[(1+C_K)\,e^{-\rho\gamma KB_*/B_\tau}\Bigr]^{k_\tau}.
+\end{equation}
+No independence between different cubes is used. For $K=985$, and even with $C_{1000}$ in place of $C_{985}$, the three terms are below $0.731$, $0.187$ and $0.002$. The logarithmic derivative of $1+C_K$ in $K$ is at most $1/(2K)$, which for $K\ge985$ is less than the smallest rate $\rho\gamma B_*/B_{\rm III}$. So each term decreases in $K$, and $Z(K)<0.92$ for all $K\ge985$.
+\end{proof}
+
+Let $\Lambda_N$ be the cubes of side $mb^N$, $N\ge30$, with a common centre. Since $b$ is odd, they have the same central cube $Q$ of level $30$. Suppose that $Q$ is bad in $\Lambda_N$. Then the largest bad cube of the hierarchy that contains $Q$ has some level $j\in[30,N]$, and all its ancestors are good. By Lemma~\ref{lem:root}
+\[
+ \PP(Q\text{ is bad in }\Lambda_N)\le20490000\sum_{j\ge30}0.92^{2^j}<\tfrac12 .
+\]
+A good cube of level $30$ contains a good site, and a good site has active edges. Let $\mathcal D$ be the finite set of edges with an end in $Q$, and let $\mathcal A_N$ be the event that some edge of $\mathcal D$ is active in $\Lambda_N$. Then $\PP(\mathcal A_N)\ge\frac12$ for all $N\ge30$. Take all matchings from one configuration on $\ZZ^3_{(K)}$. If a path reaches the boundary of $\Lambda_{N+1}$ from $Q$, it reaches that of $\Lambda_N$. So the events $\mathcal A_N$ decrease, and with probability at least $\frac12$ they all occur. Since $\mathcal D$ is finite, one of its edges is then active in every $\Lambda_N$, and its path is infinite. So the expected number of edges of $\mathcal D$ on infinite paths is at least $\frac12$. By translations, symmetries of the cube and permutations of copies, all edges have the same probability to lie on an infinite path. This probability is at least $1/(2|\mathcal D|)>0$. \hfill$\square$
+
+\medskip
+\noindent\emph{Remark.} The same numbers give $Z(984)<1$, so the proof also covers $K=984$. We have not optimised the parameters. The method cannot come near $K=1$. It gains a factor $e^{-cK}$ per bad site and loses the factor $C_K$, of order $\sqrt K$, before any entropy is counted.
+
+\section{Parity, and laws that close every path}\label{sec:closed}
+
+We now look at general laws. A \emph{matching field} on a graph chooses a perfect matching of the ports at each site. Theorem~\ref{thm:main} used that all matchings have the same probability. This section shows that something of this kind is needed. In dimension three, independence and full support do not suffice.
+
+\subsection*{Parity on single edges}
+
+\begin{theorem}\label{thm:parity}
+Let $\Gamma\subseteq\ZZ^D$ be a subgroup of finite index $\mu$ and $\mathbf s=(1,\dots,1)$. Consider a matching field on nearest-neighbour $\ZZ^D$, single edges, that is a finite-range factor of independent variables, with the whole construction invariant under translations in $\Gamma$. If $\mu\mathbf s\notin2\Gamma$, there are $c>0$ and $n_0$ such that for $n\ge n_0$, for a uniformly chosen edge of a period cell,
+\[
+ \PP(\text{the path of the edge leaves the ball of radius }n\text{ around it})\ge c\,n^{-(D-1)} .
+\]
+The constant $c$ depends on $\Gamma$ and $D$ only.
+\end{theorem}
+
+This includes independent sites whose laws are $\Gamma$-periodic. For $\Gamma=\ZZ^D$ the condition holds, and the argument is essentially that of Kozma and Sidoravicius~\cite{KS}.
+
+\begin{proof}
+Let $N$ be odd and so large that every ball whose radius is the range of the factor, plus one, embeds in the torus graph $\ZZ^D/N\Gamma$. Then the same factor is defined on this graph, which has $\mu N^D$ sites. All its paths are closed. Every site has even degree $2D$, so the sum of all edges is a cycle modulo $2$, and it is the sum of the circuits. We compute its class in
+\[
+ H_1(\RR^D/N\Gamma;\ZZ/2)=N\Gamma/2N\Gamma .
+\]
+Let $e_i$ have order $o$ in $\ZZ^D/N\Gamma$. The edges in direction $i$ form $\mu N^D/o$ closed lines, each of class $o\,e_i$. They add up to $\mu N^De_i$. The total class is $\mu N^D\mathbf s$. It vanishes only if $N^{D-1}\mu\mathbf s\in2\Gamma$. Now $\mu\mathbf s\in\Gamma$ because $\Gamma$ has index $\mu$, and $N^{D-1}$ is odd. So the class vanishes only if $\mu\mathbf s\in2\Gamma$, which is excluded.
+
+Hence some circuit has a nonzero class. Its lift to $\ZZ^D$ ends at a translate by a nonzero vector of $N\Gamma$. Let $\lambda$ be the least $\ell^1$ norm of a nonzero vector of $\Gamma$. The circuit has at least $N\lambda$ edges, and from each of them the lifted path leaves the $\ell^1$ ball of radius $N\lambda/2-1$. So the expected number of edges of the torus with this property is at least $N\lambda$, among $D\mu N^D$ edges. The property depends on the matchings in that ball only. Up to a constant that depends on the range of the factor, such balls look the same in the torus and in $\ZZ^D$. Given $n$, take the least odd $N$ for which the radius, reduced by this constant, is at least $n$. For $n\ge n_0$ this $N$ is as large as required above.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+For independent, identically distributed matchings on nearest-neighbour $\ZZ^3$ with single edges, whatever their law, the diameter of the path of an edge in a random direction has infinite second moment. In particular no such law closes all paths with exponentially small tails.
+\end{corollary}
+
+\begin{proof}
+The theorem with $\Gamma=\ZZ^3$ bounds the probability of diameter at least $n$ from below by $cn^{-2}$, and $\sum_nn\cdot n^{-2}=\infty$.
+\end{proof}
+
+Suppose $\Gamma$ has index two, $\Gamma=\{x:u\cdot x\text{ even}\}$ with $u\in\{0,1\}^D\setminus\{0\}$. Then $2\mathbf s\in2\Gamma$ exactly when $u$ has an even number of ones. For $D=3$ we ran through all $15\times15$ pairs of matchings, one for each class of $\ZZ^3/\Gamma$. All paths close for $16$ pairs if $u$ has two ones, and for none if $u$ has one or three.
+
+\subsection*{A closed phase on nearest-neighbour $\ZZ^3$ with two site laws}
+
+Write $+x,-x,+y,\dots$ for the six ports. Let the \emph{base matching} be
+\begin{equation}\label{base}
+\begin{aligned}
+ &(+x\,{+}y)\,(-x\,{+}z)\,(-y\,{-}z)&&\text{at sites with }x+y\text{ even,}\\
+ &(+x\,{-}y)\,(-x\,{+}z)\,(+y\,{-}z)&&\text{at sites with }x+y\text{ odd.}
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:two}
+Let each site of nearest-neighbour $\ZZ^3$, independently, use its base matching \eqref{base} with probability $1-\eps$ and otherwise a matching drawn from any fixed law. If $\eps<1/14$, almost surely all paths are closed, and the diameter of the path of an edge has an exponential tail.
+\end{theorem}
+
+If the alternative law is uniform, every matching has probability at least $\eps/15$ at every site. So independence, dimension three and full support together do not imply infinite paths. The sites here do not all have the same law. By Theorem~\ref{thm:parity} this cannot be avoided for single edges as long as tails are exponential.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={(-7.5mm,-5mm)},y={(12.5mm,-2.2mm)},z={(0mm,12mm)},scale=1.5,line cap=round,line join=round]
+ \draw[black!40,line width=.5pt,dash pattern=on 2pt off 2pt] (0,0,0)--(0,0,1)--(1,0,1) (0,0,1)--(0,1,1)--(1,1,1) (0,1,1)--(0,1,0);
+ \draw[black!40,line width=.5pt] (1,0,0)--(1,1,0);
+ \draw[line width=1.5pt] (0,0,0)--(1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--(0,1,0)--cycle;
+ \draw[line width=1.5pt,-stealth] (0,0,0)--(.62,0,0);
+ \draw[line width=1.5pt,-stealth] (1,0,1)--(1,.58,1);
+ \foreach \p in {(0,0,0),(1,1,0),(1,1,1)} \fill \p circle (1.5pt);
+ \foreach \p in {(1,0,0),(1,0,1),(0,1,0)} \filldraw[fill=white,line width=.9pt] \p circle (1.5pt);
+ \node[anchor=south east] at (0,0,0) {\small$000$};
+ \node[anchor=north] at (1,0,-.04) {\small$100$};
+ \node[anchor=south] at (1,0,1.04) {\small$101$};
+ \node[anchor=south west] at (1,1,1) {\small$111$};
+ \node[anchor=north] at (1,1,-.04) {\small$110$};
+ \node[anchor=west] at (0,1.04,0) {\small$010$};
+\end{tikzpicture}
+\caption{The base path of \eqref{base} through the origin. Filled sites have $x+y$ even, open sites have $x+y$ odd. All base paths are translates of this hexagon.}
+\label{fig:hex}
+\end{figure}
+
+\begin{proof}
+Leave the origin by $+x$ and follow the base matchings. The path visits
+\[
+ 000,\ 100,\ 101,\ 111,\ 110,\ 010
+\]
+and returns to $000$ through the port $+y$, which is matched to $+x$ (Figure~\ref{fig:hex}). It uses each of the three pairs of both matchings once. So the translates of this hexagon by $\{x+y\text{ even}\}$ use every pair at every site exactly once, and every base path is such a hexagon.
+
+Call a site \emph{refreshed} if it does not use its base matching. A path that meets no refreshed site is a hexagon. Between two successive refreshed sites a path follows one hexagon for at most six steps, so the two sites lie on a common hexagon. Join two sites by an edge of an auxiliary graph if they share a hexagon. Each site is on three hexagons with five other sites each, so the degrees are at most $15$. An infinite path visits infinitely many sites, and so its refreshed sites form an infinite connected set in the auxiliary graph. The expected number of self-avoiding paths of $k$ steps in this graph that start at a given site and visit refreshed sites only is at most $15\cdot14^{k-1}\eps^{k+1}$. It tends to zero if $14\eps<1$. The same bound gives the exponential tail.
+\end{proof}
+
+\begin{corollary}\label{cor:erg}
+There is a matching field on nearest-neighbour $\ZZ^3$ that is invariant and ergodic under all translations, has uniform finite energy (given all other sites, each matching at a site has probability at least $\eps/15$) and closes every path, with exponential tails.
+\end{corollary}
+
+\begin{proof}
+Take the law of Theorem~\ref{thm:two} with uniform alternative and $\eps<1/14$, and average it over its two translates. Each of the two is a product measure, so it is ergodic under translations by $\{x+y\text{ even}\}$, and the other translations exchange them. The bound on conditional probabilities holds for both, hence for the average.
+\end{proof}
+
+Averaging also over the $48$ symmetries of the cube gives a law with all symmetries of $\ZZ^3$. It is ergodic under the full symmetry group, but not under translations alone.
+
+\subsection*{Independent and identical sites on other lattices}
+
+Consider a lattice with a finite symmetric multiset of steps, one port per step at each site.
+
+\begin{theorem}\label{thm:other}
+Choose one step from each pair $\pm g$ and suppose that the chosen steps can be divided into groups of size at least two such that in each group a signed sum is zero. Then there is a translation-invariant matching field, with the same matching at every site, all of whose paths are closed with at most $k$ steps, where $k$ is the largest group size. If $\Delta$ bounds the number of other sites that share a path of this field with a given site, and each site independently replaces its matching with probability $\eps$ by one drawn from any fixed law, then all paths are closed, with exponential tails, whenever $(\Delta-1)\eps<1$. One can take $\Delta=\sum k(k-1)$, the sum running over the groups and $k$ being the size of the group.
+\end{theorem}
+
+\begin{proof}
+Let $g_1+\dots+g_k=0$ be the signed steps of a group. At every site match the port $-g_i$ with the port $g_{i+1}$, indices modulo $k$. A path that arrives by the step $g_i$ comes in through the port $-g_i$ and leaves by $g_{i+1}$, so it closes after at most $k$ steps. Each site lies on at most $k$ such closed paths of the group, each with at most $k-1$ other sites. The rest is the proof of Theorem~\ref{thm:two}.
+\end{proof}
+
+With a uniform alternative these sites are independent and identically distributed, and every matching has positive probability. Three examples follow.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Lattice in dimension three & groups & $\Delta$ & all paths close for\\
+\midrule
+$\ZZ^3$ with every edge doubled & $3$ pairs & $6$ & $\eps<1/5$\\
+body-centred cubic, nearest neighbours & $1$ quadruple & $12$ & $\eps<1/11$\\
+$\ZZ^3$ with all steps in $[-3,3]^3\setminus\{0\}$ & $57$ triples & $342$ & $\eps<1/341$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row a group consists of the two copies of one edge, taken with opposite signs. In the second the zero sum is $(1,1,1)+(-1,-1,1)+(-1,1,-1)+(1,-1,-1)$. The script finds and verifies a splitting for the third. The first example is the graph $\ZZ^3_{(2)}$ of Theorem~\ref{thm:main} with another law. The same construction works for every even $K$. So Theorem~\ref{thm:main} is a statement about the uniform law, or laws close to it, and its proof has to use the weights quantitatively. Here it does so in Lemma~\ref{lem:uniform} and Proposition~\ref{prop:local}.
+
+\section{Conjectures for one common law on single edges}\label{sec:conj}
+
+None of the closed examples above is a law of independent, identically distributed matchings on nearest-neighbour $\ZZ^3$ with single edges. For such laws we know only one way to close all paths, which is to hide a planar model.
+
+Let $\pi$ be a probability law on the $15$ matchings of the six ports, used independently at every site of $\ZZ^3$. For ports $a\ne b$ let $\pi(ab)$ be the probability that $a$ is matched to $b$. We say that $a$ and $b$ are \emph{always matched} if $\pi(ab)=1$. Let $\sS(\pi)$ be the probability that the path through a uniformly chosen port of the origin is infinite.
+
+\begin{proposition}\label{prop:three}
+For every $\pi$ exactly one of the following holds.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item[\textup{(i)}] Two perpendicular ports are always matched. Then every path stays within bounded distance of a plane.
+\item[\textup{(ii)}] No two perpendicular ports are always matched, but two opposite ports are. Then $\sS(\pi)\ge\frac13$.
+\item[\textup{(iii)}] No two ports are always matched. Then any two edges of $\ZZ^3$ are joined by a finite chain of edges in which consecutive edges share a site and are matched there with positive probability.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In case (i) let the ports be $+x$ and $+y$. Each path stays within distance one of a sheet $x+y=\text{const}$, and the other four ports carry a planar matching model on that sheet. In case (ii) every line in the direction of the two ports is an infinite path, and these lines use two of the six ports. In case (iii) join two ports if they are matched with positive probability. Every matching that occurs pairs up the ports inside each component of this graph, so all components have even size. A component of size two would be a pair that is always matched. Hence there is no component of size two, and none of size four, since that would leave one of size two. So the six ports form one component. All six edges at a site are linked, and therefore all edges of $\ZZ^3$ are.
+\end{proof}
+
+Case (iii) is the case in which the model does not split into lines or sheets. We conjecture that nothing else can close all paths.
+
+\begin{conjecture}\label{conj:main}
+Let matchings be chosen independently and with the same law at all sites of $\ZZ^3$. If no two ports are always matched to each other, then infinite paths exist with positive probability.
+\end{conjecture}
+
+The uniform law is one instance, so the conjecture contains the question of Section~\ref{sec:intro}. It asks nothing of the law beyond the absence of a pair that is always matched. It need not have full support or any symmetry. One class of laws is easy.
+
+\begin{proposition}\label{prop:oriented}
+Suppose there are signs $s_1,s_2,s_3\in\{1,-1\}$ such that every matching that occurs joins each of the ports $s_1x$, $s_2y$, $s_3z$ to one of the ports $-s_1x$, $-s_2y$, $-s_3z$. Then every path is infinite.
+\end{proposition}
+
+\begin{proof}
+A path that moves in one of the directions $s_1x$, $s_2y$, $s_3z$ arrives through the opposite port, so it leaves in one of the same three directions. Hence $s_1x+s_2y+s_3z$ increases by one at every step.
+\end{proof}
+
+Of the $32692$ sets of matchings that can occur in case (iii), $192$ are of this kind. They never contain all $15$ matchings. For the other $32500$ sets, which include full support, Conjecture~\ref{conj:main} is open.
+
+Case (i) is a planar question. Let the four remaining ports use the two turns with probabilities $p$ and $q$ and the crossing with probability $1-p-q$. If $pq=0$, all paths are infinite, because a linear function of the position increases by one at each step within the sheet. If $p,q>0$ and $p+q=1$, the paths are the interfaces of bond percolation on a square lattice with densities $p$ and $1-p$ in the two directions, and all of them close~\cite[Section~11.9]{Grimmett}. If $p$, $q$ and $1-p-q$ are all positive, closing is believed but open. Together with this belief, Conjecture~\ref{conj:main} would settle every law. All paths would close exactly when two perpendicular ports are always matched and both turns of the remaining four occur.
+
+The simple form of the condition is special to dimension three. On $\ZZ^4$ use two independent planar models, one for the ports $\pm x_1,\pm x_2$ and one for $\pm x_3,\pm x_4$, each with its two turns of probability $\frac12$. No two ports are always matched, and all paths close.
+
+\subsection*{How often paths escape}
+
+Let
+\[
+ \delta(\pi)=\min\bigl(1-\pi(ab)\bigr),
+\]
+where the minimum is over the $12$ pairs $\{a,b\}$ of perpendicular ports. Then $\delta(\pi)=0$ is case (i). The next statement is stronger and rests on weaker evidence.
+
+\begin{conjecture}\label{conj:rate}
+There is a universal $c>0$ such that $\sS(\pi)\ge c\,\delta(\pi)^{1/6}$ for every $\pi$.
+\end{conjecture}
+
+It implies Conjecture~\ref{conj:main}, which does not depend on it.
+
+\begin{proposition}\label{prop:c}
+The constant in Conjecture~\ref{conj:rate} satisfies $c\le\frac13\,2^{1/6}<0.375$.
+\end{proposition}
+
+\begin{proof}
+Let $\pi$ match $+x$ with $-x$ always, and let it use the two turns $(+y\,{+}z)(-y\,{-}z)$ and $(+y\,{-}z)(-y\,{+}z)$ with probability $\frac12$ each. Then $\pi(ab)\le\frac12$ for all perpendicular pairs, with equality for some, so $\delta(\pi)=\frac12$. A path through $\pm x$ is a straight line. All other paths stay in a plane $x=\text{const}$, where they are the interfaces of critical bond percolation on a square lattice. An infinite interface would have an infinite open cluster or an infinite dual cluster next to it, and neither exists~\cite{Harris}, \cite[Section~13.3]{Grimmett}. So $\sS(\pi)=\frac26$, and $\sS(\pi)/\delta(\pi)^{1/6}=\frac13\,2^{1/6}=0.3741\dots$
+\end{proof}
+
+If straight passage in the plane is also allowed, with probability $s<1$, then $\delta(\pi)=(1+s)/2$. All planar paths are believed to close for each such $s$. If so, letting $s\to1$ gives $c\le\frac13$. Mixing the law of the proof with a small weight $\eps$ of the uniform law gives laws in case (iii) for which $\sS/\delta^{1/6}$ has upper limit at most $\frac13\,2^{1/6}$ as $\eps\to0$, by the argument of the next proposition.
+
+\begin{proposition}\label{prop:nolower}
+Let $\pi_0$ use $(+x\,{+}y)(-x\,{+}z)(-y\,{-}z)$ and $(+x\,{+}y)(-x\,{-}z)(-y\,{+}z)$ with probability $\frac12$ each, and let $\pi_\eps=(1-\eps)\pi_0+\eps\cdot\text{uniform}$. Then $\delta(\pi_\eps)=\frac45\eps$ and $\sS(\pi_\eps)\to0$ as $\eps\to0$.
+\end{proposition}
+
+\begin{proof}
+The pair $+x,+y$ is matched with probability $1-\eps+\eps/5$, and no other pair is as likely when $\eps$ is small. Let $\sS_n$ be the probability that the path followed in one direction from a uniform port has not closed after $n$ steps. Couple the two fields so that each site differs with probability at most $\eps$. The first $n$ steps see at most $n$ sites, so $\sS(\pi_\eps)\le\sS_n(\pi_\eps)\le\sS_n(\pi_0)+n\eps$. Under $\pi_0$ each sheet $x+y=\text{const}$ carries the planar model with two turns of probability $\frac12$, whose paths are finite as before. So $\sS_n(\pi_0)\to0$. Let $\eps\to0$ and then $n\to\infty$.
+\end{proof}
+
+So no positive lower bound holds uniformly over laws with full support, and a lower bound in terms of $\delta$, such as Conjecture~\ref{conj:rate}, has to tend to $0$ with $\delta$.
+
+\subsection*{Evidence}
+
+The evidence is numerical, together with one heuristic.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item \emph{Scan of supports.} There are $32767$ nonempty sets of matchings, $1143$ up to the symmetries of the cube. Of these sets, $32692$ are in case (iii). Each class was simulated with equal weights up to $65536$ steps. Survival kept falling in only four classes. Two are in case (i) and two in case (ii).
+\item \emph{Small weights.} Equal weights could miss a law that closes only in a corner of the simplex. We took every set of two or three matchings in case (iii), up to symmetry and with regard to order, and gave the matchings weights in the ratios $1:\eps$ with $\eps$ from $2^{-2}$ to $2^{-11}$, or $1:1:2^{-8}$, $1:2^{-5}:2^{-10}$ and $1:2^{-8}:2^{-8}$. We also took $90$ laws close to cases (i) and (ii). In all $302$ laws survival levelled off. Within the statistical error, the loss over the last factor $16$ in length was less than half the loss over the factor $16$ before it. The smallest survival was about $0.35$, at $\delta=2^{-10}$.
+\item \emph{Search over weights.} Two independent evolutionary searches looked for small survival and for small values of $\sS/\delta^{1/6}$. They found no law whose paths seemed to close. The uniform law has $\sS\approx0.971$ and $\sS/\delta^{1/6}\approx1.01$. The smallest value of this ratio that we saw in case (iii) is $0.57$, after $2^{21}$ steps. It belongs to a law close to that of Proposition~\ref{prop:c}, with weights of a few times $10^{-5}$ on two further matchings. There the straight lines survive and the planar paths nearly close, so values near $\frac13\,2^{1/6}$ are to be expected. The searches are not exhaustive.
+\item \emph{The exponent.} For $\pi_\eps$ with $2^{-13}\le\eps\le2^{-5}$ the simulations fit $\sS\approx1.22\,\eps^{0.169(3)}$. The heuristic is as follows. In a critical sheet an edge lies on a circuit of diameter at least $r$ with probability about $r^{-1/4}$. A circuit of diameter $r$ has about $r^{7/4}$ steps. So the sites with noise join the circuits of size $r$ in neighbouring sheets once $\eps\,r^2\,r^{-1/2}\approx1$, that is at $r\approx\eps^{-2/3}$. Then $\sS\approx r^{-1/4}=\eps^{1/6}$. The length $\eps^{-2/3}$ is not new. Chalker, Ortu\~no and Somoza~\cite{COS} give the same argument for two weakly coupled layers of a related oriented model.
+\end{itemize}
+
+\subsection*{Limits}
+
+Survival at finite times is weak evidence. In the plane the uniform law still has survival $0.6$ after $3\cdot10^7$ steps, although all its paths are believed to close. A finite search can miss a thin set of closing laws. The conjectures are about this lattice only. Conjecture~\ref{conj:main} fails with doubled edges, on the body-centred cubic lattice and for longer steps by Theorem~\ref{thm:other}, and for two alternating site laws by Theorem~\ref{thm:two}. On oriented three-dimensional lattices of degree four, simulations show closed phases~\cite{NCSOS}.
+
+We found no earlier statement of Conjecture~\ref{conj:main}. The folklore conjecture concerns mirrors of small density~\cite{EGH}, and Grimmett's general results on reflectors use a positive density of sites where the path moves at random~\cite{GMV}.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\setlength\itemsep{4pt}
+\item \emph{The case $K=1$.} Do infinite paths exist for the uniform law on $\ZZ^3$ with single edges? We have no proof and no strategy that we know to work. The best lower bound we know for the probability to reach distance $n$ by parity alone is of order $n^{-2}$, from Theorem~\ref{thm:parity}. Any proof must use that space is three-dimensional at all scales. On the tube $\ZZ\times(\ZZ/2r\ZZ)^2$ a layer reflects every path with positive probability, so all paths close there, and locally the tube looks like $\ZZ^3$.
+\item \emph{A finite test.} For $K=1$ one can try to replace a site by a box of side $L$ and to repeat the proof with boxes in place of sites. An unpublished companion note formulates a condition on a single box, uniform over all ways to join its boundary ports outside, that would imply infinite paths at $K=1$. We do not use or prove that implication here. No box is known to satisfy the condition, and it fails for all $L\le8.4\cdot10^6$. Whether some box satisfies it is open.
+\item \emph{Intermediate $K$.} What happens for $2\le K\le983$? We know no monotonicity in $K$.
+\item \emph{One explicit law.} Is there a law $\pi$ of independent, identically distributed matchings with full support on nearest-neighbour $\ZZ^3$, single edges, for which infinite paths can be proved? For example, is $\sS(\pi_\eps)>0$ for one small $\eps$ in Proposition~\ref{prop:nolower}?
+\item \emph{A counterexample.} Is Conjecture~\ref{conj:main} false? A law that refutes it would be critical. By Corollary~\ref{cor:tail} its circuits would have diameters with heavy tails.
+\item \emph{Stability.} Does Theorem~\ref{thm:main} hold for all site laws close to the uniform one, with a quantitative bound? Theorem~\ref{thm:other} limits how far one can go when $K$ is even.
+\item \emph{The plane.} Do all paths close for uniform matchings on $\ZZ^2$ with $K$ copies of each edge? This is open even for $K=1$.
+\end{enumerate}
+
+\section{Status, methods and contributions}\label{sec:status}
+
+\noindent\textbf{Use of AI.} The mathematics, the text and the code of this paper were produced by AI systems under the direction of the authors. The proof of Theorem~\ref{thm:main} was written by one AI system. Two AI referees who did not know its source read it, one of them a new run of the same system. Both found one error, in the energy bound of Lemma~\ref{lem:two}, which is corrected in \eqref{nine}. A further AI reviewer checked the proofs of Theorems~\ref{thm:main} to~\ref{thm:other} in a draft of this text, with its own code, and found them correct.
+
+\smallskip\noindent\textbf{Human checking.} Both authors have read the paper. No human has checked and understood the mathematics. There has been no peer review and there is no formal proof. We do not claim priority.
+
+\smallskip\noindent\textbf{Numerical statements.} The inequalities in the proof of Theorem~\ref{thm:main} are decided by exact arithmetic in \texttt{constants.py}. The same file tests Lemmas~\ref{lem:count}, \ref{lem:open} and~\ref{lem:arms} on small graphs by complete enumeration, and verifies the finite claims in Section~\ref{sec:closed}. The simulations quoted in Section~\ref{sec:conj} are evidence for the conjectures. They are not used in any proof. All code and data are at \url{https://github.com/macklpgr/random-pairings-cubic-lattice}.
+
+\smallskip\noindent\textbf{Contributions and acknowledgements.} The conjectures are put forward jointly. M.~Grenfell directed the AI systems that produced the proofs and the simulations. J.~R.~Brisbourne reviewed the paper and the conjectures.
+
+\newpage
+\appendix
+\section{Constants}\label{app}
+
+The table lists the numerical inequalities used in the proof, in order. Each value is an upper bound, except the second, which is a lower bound. Most are the computed quantity, rounded. The value for \eqref{overlap} is cruder. It adds a tail estimate to the first $100$ terms, and the sum itself is about $0.3768$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Where & Quantity & Value & Needed\\
+\midrule
+\eqref{split}, \eqref{beta} & $\sqrt2\,e^{1/12}$ and $\sqrt{\pi/2}$ & $1.5372$, $1.2534$ & $<1.54$, $<1.26$\\
+\eqref{weights} & $1/V_{2048}$ & $0.048905$ & $>0.04889$\\
+\eqref{lift} & squared norm of the lift & $0.223738$ & $<0.224$\\
+\eqref{nine} & energy for two children & $8.791465$ & $<9$\\
+\eqref{gather} & gathering plus ancestors, $j\ge30$ & $12.830430$ & $<13$\\
+\eqref{overlap} & overlap of reflected flows & $0.386523$ & $<0.39$\\
+\eqref{coef} & $c_{\rm I}$ & $0.846905$ & $<0.847$\\
+ & $c_{\rm II}$ & $1.351597$ & $<1.352$\\
+ & $c_{\rm III}$ & $1.684931$ & $<1.685$\\
+\eqref{Z} & $K=985$ with $C_{1000}$, type I & $0.729315$ & $<0.731$\\
+ & type II & $0.186194$ & $<0.187$\\
+ & type III & $0.001145$ & $<0.002$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The narrowest margin is $c_{\rm I}$, with $0.846905$ against $0.847$. The script needs only the Python standard library and runs in under a minute.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength\itemsep{3pt}
+\bibitem{AB} T. van Aardenne-Ehrenfest and N. G. de Bruijn, Circuits and trees in oriented linear graphs, \emph{Simon Stevin} \textbf{28} (1951), 203--217.
+\bibitem{ABBP} O. Angel, I. Benjamini, N. Berger and Y. Peres, Transience of percolation clusters on wedges, \emph{Electron. J. Probab.} \textbf{11} (2006), no.~25, 655--669, \arx{math/0206130}.
+\bibitem{BU} C. Benassi and D. Ueltschi, Loop correlations in random wire models, \emph{Comm. Math. Phys.} \textbf{374} (2020), 525--547, \arx{1807.06564}.
+\bibitem{BG} J. R. Brisbourne and M. Grenfell, \emph{Crossings in random labyrinths}, Hexagon 2612.06074v2 (2026).
+\bibitem{COS} J. T. Chalker, M. Ortu\~no and A. M. Somoza, Spin quantum Hall effect and plateau transitions in multilayer network models, \emph{Phys. Rev. B} \textbf{83} (2011), 115317, \arx{1101.5921}.
+\bibitem{EGH} D. Elboim, A. Gloria and F. Hern\'andez, Diffusivity of the Lorentz mirror walk in high dimensions, \arx{2505.01341}.
+\bibitem{ES} D. Elboim and A. Sly, Infinite cycles in the interchange process in five dimensions, \arx{2211.17023}.
+\bibitem{Grimmett} G. Grimmett, \emph{Percolation}, second edition, Springer, 1999.
+\bibitem{GMV} G. R. Grimmett, M. V. Menshikov and S. E. Volkov, Random walks in random labyrinths, \emph{Markov Process. Related Fields} \textbf{2} (1996), 69--86.
+\bibitem{GSH} J. Gu, P. Schaeffer and Q. Hao, Routing and memory in the three-dimensional mirror model on K-lattice, \arx{2609.23244}.
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{KS} G. Kozma and V. Sidoravicius, Lower bound for the escape probability in the Lorentz mirror model on $\ZZ^2$, \emph{Israel J. Math.} \textbf{209} (2015), 683--685, \arx{1311.7437}.
+\bibitem{L} R. Lefevere, Multiscale analysis of the conductivity in the Lorentz mirrors model, \emph{J. Stat. Phys.} \textbf{193} (2026), article 61, \arx{2510.24091}.
+\bibitem{LT} R. Lefevere and H. Tasaki, Hierarchical Lorentz mirror model: normal transport and a universal $2/3$ mean--variance law, \emph{Phys. Rev. Lett.} \textbf{137} (2026), 237101, \arx{2602.07988}.
+\bibitem{NCSOS} A. Nahum, J. T. Chalker, P. Serna, M. Ortu\~no and A. M. Somoza, Phase transitions in three-dimensional loop models and the $CP^{n-1}$ $\sigma$ model, \emph{Phys. Rev. B} \textbf{88} (2013), 134411, \arx{1308.0144}.
+\bibitem{NSSO} A. Nahum, P. Serna, A. M. Somoza and M. Ortu\~no, Loop models with crossings, \emph{Phys. Rev. B} \textbf{87} (2013), 184204, \arx{1303.2342}.
+\bibitem{QT1} A. Quitmann and L. Taggi, Macroscopic loops in the Bose gas, Spin O(N) and related models, \emph{Comm. Math. Phys.} \textbf{400} (2023), 2081--2136, \href{https://doi.org/10.1007/s00220-023-04633-9}{doi:10.1007/s00220-023-04633-9}, \arx{2201.04047}.
+\bibitem{QT2} A. Quitmann and L. Taggi, Macroscopic loops in the $3d$ double-dimer model, \emph{Electron. Commun. Probab.} \textbf{28} (2023), 1--12, \arx{2206.08284}.
+\bibitem{RC} T. W. Ruijgrok and E. G. D. Cohen, Deterministic lattice gas models, \emph{Phys. Lett. A} \textbf{133} (1988), 415--418.
+\bibitem{T} L. Taggi, Uniformly positive correlations in the dimer model and macroscopic interacting self-avoiding walk in $\ZZ^d$, $d\ge3$, \emph{Comm. Pure Appl. Math.} \textbf{75} (2022), 1183--1236, corrected version \arx{1909.06558v4}.
+\bibitem{TS} W. T. Tutte and C. A. B. Smith, On unicursal paths in a network of degree 4, \emph{Amer. Math. Monthly} \textbf{48} (1941), 233--237.
+\bibitem{Z} M. P. W. Zerner, Infinite light rays and infinite clusters with infinitely many pivots, \arx{2610.12460}.
+\end{thebibliography}
+\endgroup
+\end{document}

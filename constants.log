@@ -1,0 +1,25 @@
+(4.2), (4.3)  prefactors 1.54 and 1.26: ok
+(5.3)  1/V = 0.0489054605 > 0.04889
+(6.2)  squared lift norm < 0.22373728 < 0.224
+(6.3)  two-child energy < 8.79146456 < 9
+(6.4)  gathering 12.83036048 + ancestors 0.00006914 < 13
+(7.2)  overlap < 0.38652283 < 0.39
+(7.4)  type I: 0.84690456 < 0.847
+(7.4)  type II: 1.35159673 < 1.352
+(7.4)  type III: 1.68493007 < 1.685
+(8.1)  type I: log of the term -0.315650 < log 0.731
+(8.1)  type II: log of the term -1.680969 < log 0.187
+(8.1)  type III: log of the term -6.773173 < log 0.002
+       Z(K) < 0.92 for K >= 985, and Z(984) < 0.972
+small networks: Lemmas 3.1, 3.3 and 3.4 exact on 3076 active graphs, no failure
+two-colour law: every base path is a hexagon, at most 14 neighbours
+period 2, u = (0, 0, 1): 0 closing pairs of matchings
+period 2, u = (0, 1, 0): 0 closing pairs of matchings
+period 2, u = (0, 1, 1): 16 closing pairs of matchings
+period 2, u = (1, 0, 0): 0 closing pairs of matchings
+period 2, u = (1, 0, 1): 16 closing pairs of matchings
+period 2, u = (1, 1, 0): 16 closing pairs of matchings
+period 2, u = (1, 1, 1): 0 closing pairs of matchings
+steps in [-3,3]^3: 171 axes split into 57 zero-sum triples (attempt 336), at most 342 neighbours
+strong conjecture: (1/3) 2^(1/6) lies between 0.374 and 0.375
+all checks passed
